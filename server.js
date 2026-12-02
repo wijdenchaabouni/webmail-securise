@@ -16,7 +16,7 @@ const httpRequestDuration = new client.Histogram({
   name: 'http_request_duration_seconds',
   help: 'Durée des requêtes HTTP en secondes',
   labelNames: ['method', 'route', 'status'],
-  buckets: [0.01, 0.05, 0.1, 0.5, 1, 2, 5]
+  buckets: [0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.5, 1, 2, 5]
 });
 
 app.use((req, res, next) => {
@@ -93,4 +93,8 @@ app.get('/search', (req, res) => {
 
 app.listen(port, () => {
   console.log(`Webmail démarré sur http://localhost:${port}`);
+  app.get('/error', (req, res) => {
+  console.error('ERREUR 500 simulée sur /error');
+  res.status(500).send('Erreur serveur simulée');
+});
 });
