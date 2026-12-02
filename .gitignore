@@ -1,3 +1,7 @@
 node_modules/
 npm-debug.log
 .env
+reports/
+semgrep.json
+trivy.json
+report_*
