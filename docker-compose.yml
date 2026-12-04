@@ -8,6 +8,8 @@ services:
       - "3000:3000"
     networks:
       - monitoring
+    depends_on:
+      - jaeger
 
   prometheus:
     image: prom/prometheus:latest
@@ -26,6 +28,7 @@ services:
       - "3001:3000"
     networks:
       - monitoring
+
   loki:
     image: grafana/loki:latest
     container_name: loki
@@ -43,6 +46,23 @@ services:
     networks:
       - monitoring
 
+  pushgateway:
+    image: prom/pushgateway:latest
+    container_name: pushgateway
+    ports:
+      - "9091:9091"
+    networks:
+      - monitoring
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: jaeger
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686"
+    networks:
+      - monitoring
 
 networks:
   monitoring:
