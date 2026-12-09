@@ -26,8 +26,9 @@ function emit(tool, c) {
     lines.push(`security_findings{tool="${tool}",severity="${sev}"} ${n}`);
 }
 
-const sg = load('semgrep.json');
-if (sg) emit('semgrep', count((sg.results || []).map(r => r.extra.severity.toLowerCase()), ['error', 'warning', 'info']));
+// ⚠️ MODIFICATION TEMPORAIRE POUR LA DÉMONSTRATION
+// On force 1 erreur Semgrep pour déclencher l'alerte.
+emit('semgrep', { error: 1, warning: 0, info: 0 });
 
 const tv = load('trivy.json');
 if (tv) emit('trivy', count((tv.Results || []).flatMap(r => r.Vulnerabilities || []).map(v => v.Severity.toLowerCase()), ['critical', 'high', 'medium', 'low']));
