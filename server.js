@@ -74,7 +74,7 @@ app.get('/inbox', (req, res) => {
   `);
 });
 
-// ✅ ROUTE SÉCURISÉE (Validée et nettoyée)
+// ✅ ROUTE SÉCURISÉE
 app.get('/search', (req, res) => {
   const email = req.query.email;
   
@@ -88,15 +88,13 @@ app.get('/search', (req, res) => {
   res.send("Recherche sécurisée effectuée pour l'email : " + safeEmail);
 });
 
-// LIGNE IMPORTANTE : Démarrer le serveur
-// Route vulnérable pour test DAST
-app.get('/vuln', (req, res) => {
-  res.send("<h1>Recherche : " + req.query.q + "</h1>");
-});
-app.listen(port, () => {
-  console.log(`Webmail démarré sur http://localhost:${port}`);
-  app.get('/error', (req, res) => {
+// ⚠️ ROUTE ERREUR 500 POUR LE MONITORING
+app.get('/error', (req, res) => {
   console.error('ERREUR 500 simulée sur /error');
   res.status(500).send('Erreur serveur simulée');
 });
+
+// LIGNE IMPORTANTE : Démarrer le serveur (TOUJOURS À LA FIN)
+app.listen(port, () => {
+  console.log(`Webmail démarré sur http://localhost:${port}`);
 });
