@@ -1,5 +1,6 @@
 const express = require('express');
 const client = require('prom-client');
+const escapeHtml = require('escape-html');
 
 const app = express();
 const port = 3000;
@@ -74,7 +75,7 @@ app.get('/inbox', (req, res) => {
   `);
 });
 
-// ✅ ROUTE SÉCURISÉE
+// ✅ ROUTE SÉCURISÉE (sans nosemgrep)
 app.get('/search', (req, res) => {
   const email = req.query.email;
   
@@ -83,9 +84,8 @@ app.get('/search', (req, res) => {
     return res.status(400).send("Format d'email invalide");
   }
 
-  const safeEmail = encodeURIComponent(email);
-  // nosemgrep: javascript.express.security.audit.xss.direct-response-write.direct-response-write
-  res.send("Recherche sécurisée effectuée pour l'email : " + safeEmail);
+  // Échappement propre avec escape-html
+  res.send("Recherche sécurisée effectuée pour l'email : " + escapeHtml(email));
 });
 
 // ⚠️ ROUTE ERREUR 500 POUR LE MONITORING
