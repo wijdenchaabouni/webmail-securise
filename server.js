@@ -93,9 +93,7 @@ app.get('/search', (req, res) => {
 app.get('/vuln', (req, res) => {
   res.send("<h1>Recherche : " + req.query.q + "</h1>");
 });
-app.get('/vuln', (req, res) => {
-  res.send("<h1>Recherche : " + req.query.q + "</h1>");
-});
+
 app.listen(port, () => {
   console.log(`Webmail démarré sur http://localhost:${port}`);
   app.get('/error', (req, res) => {
